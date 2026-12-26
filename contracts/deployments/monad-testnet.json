@@ -1,0 +1,8 @@
+{
+  "network": "monad-testnet",
+  "chainId": 10143,
+  "rpcUrl": "https://testnet-rpc.monad.xyz",
+  "explorer": "https://testnet.monadvision.com",
+  "contract": "0x1E03AE1C88B26C0bcbdE57e26e97fdaFb61A356D",
+  "deployedAt": "2026-06-02T22:53:00Z"
+}

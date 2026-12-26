@@ -1,0 +1,602 @@
+@import "tailwindcss";
+
+/* Hide embed content until unlocked (lives in page HTML, not shown twice) */
+mon-unlock [slot="teaser"],
+mon-unlock [slot="body"],
+open-paywall [slot="teaser"],
+open-paywall [slot="body"] {
+  display: none !important;
+}
+
+@theme {
+  --font-serif: "Literata", "Georgia", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:host,
+mon-unlock {
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.mon-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #000;
+  overflow: hidden;
+  max-width: 42rem;
+}
+
+.mon-card.dark {
+  border-color: #27272a;
+  background: #18181b;
+  color: #fafafa;
+}
+
+.mon-teaser {
+  font-family: var(--font-serif);
+  line-height: 1.7;
+  color: #374151;
+  text-align: left;
+}
+
+.mon-card.dark .mon-teaser {
+  color: #d4d4d8;
+}
+
+.mon-fade {
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  max-height: 8rem;
+  overflow: hidden;
+}
+
+.mon-title-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  color: #000;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.mon-card.dark .mon-title-box {
+  background: #18181b;
+  border-color: #27272a;
+  color: #fff;
+}
+
+.mon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.12s, filter 0.12s;
+}
+
+.mon-btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: white;
+}
+
+.mon-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.mon-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mon-unlock-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.mon-unlock-hint {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  color: #78716c;
+  text-align: center;
+}
+
+.mon-btn-secondary {
+  background: #fff;
+  color: #1c1917;
+  border: 1px solid #d6d3d1;
+}
+
+.mon-btn-secondary:hover:not(:disabled) {
+  background: #fafaf9;
+}
+
+.mon-metamask-hint {
+  border-radius: 10px;
+  border: 1px solid #ddd6fe;
+  background: #faf5ff;
+  padding: 1rem 1.125rem;
+}
+
+.mon-card.dark .mon-metamask-hint {
+  border-color: #4c1d95;
+  background: #1e1033;
+}
+
+.mon-metamask-steps {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.25rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+.mon-card.dark .mon-metamask-steps {
+  color: #d6d3d1;
+}
+
+.mon-body {
+  font-family: var(--font-serif);
+  line-height: 1.75;
+  font-size: 1.0625rem;
+}
+
+.mon-body p {
+  margin: 0 0 1em;
+}
+
+.mon-body p:last-child {
+  margin-bottom: 0;
+}
+
+.mon-body img,
+.mon-body video,
+.mon-teaser img,
+.mon-teaser video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.mon-body audio,
+.mon-teaser audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+.mon-body iframe,
+.mon-teaser iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: none;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.mon-body figure,
+.mon-teaser figure {
+  margin: 1rem 0;
+}
+
+.mon-body figcaption,
+.mon-teaser figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.mon-title-box img,
+.mon-title-box video {
+  max-height: 16rem;
+  object-fit: cover;
+}
+
+.mon-title-box iframe {
+  max-height: 14rem;
+}
+
+.mon-teaser--unlocked {
+  color: #000;
+}
+
+.mon-download-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.mon-download-note {
+  font-size: 0.75rem;
+  color: #57534e;
+}
+
+.mon-nft-row {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  background: #faf5ff;
+}
+
+.mon-nft-row p {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  color: #44403c;
+  line-height: 1.45;
+}
+
+.mon-nft-row p:last-child {
+  margin-bottom: 0;
+}
+
+.mon-card.dark .mon-nft-row {
+  border-color: #4c1d95;
+  background: #1e1033;
+}
+
+.mon-card.dark .mon-nft-row p {
+  color: #d6d3d1;
+}
+
+.mon-card.dark .mon-download-note {
+  color: #a8a29e;
+}
+
+.mon-badge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c3aed;
+}
+
+/* Force pure black text on all primary content in the unlocked card (light theme) */
+.mon-card {
+  color: #000;
+}
+
+.mon-card h1,
+.mon-card .mon-body,
+.mon-card .mon-teaser,
+.mon-card p.mt-2,
+.mon-card p.mt-6,
+.mon-card div.mb-6 {
+  color: #000 !important;
+  background: transparent !important;
+}
+
+/* Dark theme */
+.mon-card.dark {
+  color: #fff;
+}
+
+.mon-card.dark h1,
+.mon-card.dark .mon-body,
+.mon-card.dark .mon-teaser,
+.mon-card.dark p.mt-2,
+.mon-card.dark p.mt-6,
+.mon-card.dark div.mb-6 {
+  color: #fff !important;
+  background: transparent !important;
+}
+
+/* Buy buttons: Card and USDC side by side, MetaMask as a quiet link. */
+.mon-pay-price {
+  margin: 0 0 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #57534e;
+  text-align: center;
+}
+
+.mon-pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.mon-pay-grid--one {
+  grid-template-columns: 1fr;
+}
+
+.mon-pay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 4.5rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.85rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s, box-shadow 0.12s;
+}
+
+.mon-pay-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.mon-pay-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mon-pay-btn--card {
+  background: #fff;
+  color: #1c1917;
+  border: 1px solid #d6d3d1;
+  box-shadow: 0 2px 8px rgba(28, 25, 23, 0.06);
+}
+
+.mon-pay-btn--card:hover:not(:disabled) {
+  border-color: #a8a29e;
+}
+
+.mon-pay-btn--crypto {
+  background: linear-gradient(135deg, #2dd4bf, #0e7490);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+}
+
+.mon-pay-btn--crypto:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.mon-pay-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.mon-pay-icon--apple {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-left: -0.15rem;
+}
+
+.mon-pay-icon--coin {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.mon-pay-grid--one .mon-pay-btn {
+  min-height: 3.5rem;
+}
+
+.mon-pay-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0.35rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: #57534e;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.mon-pay-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mon-sub-link {
+  display: block;
+  margin: 0.25rem auto 0;
+  font-weight: 600;
+  color: #6d28d9;
+}
+
+/* Unlock box: dark panel with Card and crypto tiles. */
+.mon-paybox {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(109, 40, 217, 0.45), transparent 55%),
+    radial-gradient(120% 90% at 100% 100%, rgba(13, 148, 136, 0.4), transparent 55%),
+    #0f1029;
+  color: #e2e8f0;
+  box-shadow: 0 10px 30px rgba(15, 16, 41, 0.25);
+}
+
+.mon-paybox__note {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.mon-paybox .mon-pay-price {
+  color: #cbd5e1;
+}
+
+.mon-paybox .mon-pay-btn--card {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.mon-paybox .mon-pay-btn--card:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.mon-paybox .mon-pay-btn--crypto {
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.25);
+}
+
+.mon-paybox .mon-pay-link,
+.mon-paybox .mon-unlock-hint {
+  color: #94a3b8;
+}
+
+.mon-paybox .mon-sub-link {
+  color: #5eead4;
+}
+
+.mon-paybox .mon-sub-actions p {
+  color: #e2e8f0;
+}
+
+.mon-paybox .mon-btn-secondary {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.mon-paybox .mon-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.mon-paybox .mon-metamask-hint {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+}
+
+.mon-paybox .mon-metamask-hint p,
+.mon-paybox .mon-metamask-steps {
+  color: #e2e8f0;
+}
+
+/* Embed inside another site's frame (for example Wix): checkout opens in a new tab. */
+.mon-framed-note {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.mon-framed-note p {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  color: #57534e;
+}
+
+.mon-paybox .mon-framed-note p {
+  color: #cbd5e1;
+}
+
+.mon-framed-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  text-decoration: none;
+}
+
+.mon-framed-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6d28d9;
+}
+
+.mon-paybox .mon-framed-link {
+  color: #5eead4;
+}
+
+/* One-tap Apple Pay / Google Pay on Open Paywall's own article page. */
+.mon-express {
+  margin: 0.6rem 0 0.2rem;
+}
+
+.mon-express-host {
+  min-height: 0;
+}
+
+.mon-express--ready .mon-express-host {
+  min-height: 54px;
+}
+
+.mon-express-hint {
+  margin: 0.55rem 0 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  color: #57534e;
+}
+
+.mon-paybox .mon-express-hint {
+  color: #a5abc7;
+}
+
+.mon-pay-grid--compact .mon-pay-btn {
+  min-height: 2.9rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.92rem;
+}
+
+.mon-express-paid {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #cfe8dc;
+  border-radius: 0.75rem;
+  background: #f1faf5;
+  color: #14532d;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.mon-express-paid strong {
+  display: block;
+  font-weight: 600;
+}
+
+/* Apple Pay on a writer's site: opens Open Paywall's Apple Pay page. */
+.mon-applepay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 1rem;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mon-applepay-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.mon-applepay-btn:focus-visible {
+  outline: 2px solid #8b9cff;
+  outline-offset: 2px;
+}
+
+.mon-applepay-logo {
+  display: block;
+  width: 52px;
+  height: 22px;
+}
